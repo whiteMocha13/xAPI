@@ -23,6 +23,24 @@ However, I will be starting out with creating a DB in a docker container, and th
 
 `\l` list databases, `\dt` list tables, `\d table_name` show a table's structure, `\q` quit. These start with `\` because they are psql's own shortcuts, not SQL, so they don't need a `;`.
 
+## Git and GitHub commands I learned
+
+| Command | What it does | When I use it |
+|---|---|---|
+| `git init` | Creates a new local repo (a hidden `.git` folder) | Once, at the start of a project |
+| `git status` | Shows which files are changed / untracked / staged | Before every commit, to check that `.env` is NOT listed |
+| `git add <files>` | Stages files for the next commit | Before committing |
+| `git commit -m "message"` | Saves a snapshot of the staged files | After a piece of work is done |
+| `git log --oneline` | Shows the commit history, one line per commit | To check my history |
+| `git branch -M main` | Renames the current branch to `main` (history stays the same) | Once, to match GitHub's default |
+| `git remote -v` | Lists the remote repos linked to this repo (empty = none yet) | To check if the repo is connected to GitHub |
+| `git check-ignore -v .env` | Shows which `.gitignore` rule ignores `.env` | To prove that my secrets are ignored |
+| `gh auth login` | Logs me into GitHub from the terminal (HTTPS + browser) | Once per machine |
+| `gh auth status` | Shows if I'm logged in | When something fails |
+| `gh repo create xAPI --public --source=. --remote=origin --push` | Creates the GitHub repo, links my local repo to it and pushes my commits | Once, to publish the project |
+
+How the `gh repo create` flags work: `--source=.` means "use the current folder as the local repo", `--remote=origin` is the nickname given to the GitHub copy (`origin` is the convention), `--push` sends my existing commits right away, otherwise the GitHub repo would stay empty.
+
 ## Things that confused me (and what I figured out)
 
 - **`docker pull` failed with a pipe error.** Docker Desktop wasn't running, so the Docker engine was off. The `docker` command is only a client, it needs the engine running in the background.
