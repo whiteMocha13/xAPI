@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
-
+from app.database import engine
 
 app = FastAPI()
 
